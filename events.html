@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Job Tracker - Events</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+   /* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  scroll-behavior: smooth;
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== Main Section ===== */
+section {
+  padding: 80px 15px 50px;  /* reduced padding (removed header height) */
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Section Header */
+.section-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+  width: 100%;
+}
+
+.section-header h1 {
+  color: #00b894;
+  font-size: 48px; 
+  text-align: center;
+  margin: 0;
+  grid-column: 2;
+}
+
+.section-header .subtitle {
+  color: #ffffffcc;
+  font-size: 18px;
+  text-align: center;
+  font-weight: 400;
+}
+
+/* Section Header Adjustments */
+.section-header .title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-column: 2;
+}
+
+.section-header h1 {
+  color: #00b894;
+  font-size: 48px;  /* increased from 36px */
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-header .subtitle {
+  color: #ffffffcc;
+  font-size: 18px;
+  text-align: center;
+  font-weight: 400;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .section-header h1 {
+    font-size: 36px;  /* smaller on tablets */
+  }
+  .section-header .subtitle {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-header h1 {
+    font-size: 28px;  /* smaller on mobile */
+  }
+  .section-header .subtitle {
+    font-size: 14px;
+  }
+}
+
+/* Back Button */
+.back-btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  background: #00d894;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  grid-column: 1;
+}
+
+.back-btn:hover {
+  background: #00b07f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .section-header {
+    display: flex;
+    flex-direction: column;  /* stack items vertically */
+    text-align: center;
+    gap: 10px;
+  }
+
+  .back-btn {
+    justify-self: center;    /* center above the title */
+    align-self: center;
+    grid-column: auto;
+    margin-bottom: 5px;      /* small spacing below button */
+  }
+}
+
+@media (max-width: 480px) {
+  .back-btn {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+}
+
+/* ===== Event Selection Cards ===== */
+.job-selection {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.job-option {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+  backdrop-filter: blur(5px);
+  min-width: 140px;
+  flex: 1;
+  max-width: 200px;
+}
+
+.job-option:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+}
+
+.job-option.active {
+  border: 2px solid #00b894;
+  background: rgba(255,255,255,0.2);
+}
+
+/* ===== Filter Form ===== */
+#jobFilter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+#jobFilter select {
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: none;
+  width: 200px;
+  max-width: 100%;
+  background: white;
+}
+
+#jobFilter button {
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: none;
+  background: #00b894;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  min-width: 100px;
+}
+
+#jobFilter button:hover {
+  background: #019875;
+}
+
+/* ===== Event Cards ===== */
+#jobsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#jobsContainer .job-card {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 10px;
+  color: #fff;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+}
+
+#jobsContainer .job-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+}
+
+#jobsContainer .job-card h3 {
+  margin-bottom: 10px;
+}
+
+#jobsContainer .job-card h3 a {
+  color: #00b894;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+#jobsContainer .job-card h3 a:hover {
+  color: #00ffab;
+  text-decoration: underline;
+}
+
+#jobsContainer .job-card p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.no-events {
+  text-align: center;
+  color: white;
+  padding: 30px;
+  font-style: italic;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .back-btn {
+    align-self: flex-start;
+  }
+  
+  .section-header h1 {
+    font-size: 28px;
+  }
+  
+  .job-selection {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .job-option {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  #jobFilter {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #jobFilter select, #jobFilter button {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .section-header h1 {
+    font-size: 24px;
+  }
+  
+  .back-btn {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+  
+  .job-option {
+    font-size: 13px;
+  }
+  
+  #jobsContainer .job-card h3 {
+    font-size: 16px;
+  }
+  
+  #jobsContainer .job-card p {
+    font-size: 14px;
+  }
+}
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.job-meta span { white-space: nowrap; }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Main Section ===== -->
+  <section>
+    <div class="section-header">
+  <a class="back-btn" href="index.html#features"><i class="fas fa-arrow-left"></i> Back to Features</a>
+  <div class="title-container">
+    <h1>Quantum Events</h1>
+    <p class="subtitle">Featuring webinars, seminars, conferences, competitions, and hackathons</p>
+  </div>
+</div>
+
+    <div class="job-selection">
+      <div class="job-option" id="indiaOption">Events in India</div>
+      <div class="job-option" id="abroadOption">Events Abroad</div>
+    </div>
+
+    <form id="jobFilter">
+      <select id="locationInput"></select>
+      <button type="button" id="filterBtn">Filter</button>
+    </form>
+
+    <div id="jobsContainer">
+      <p class="no-events">Select a location to view events</p>
+    </div>
+  </section>
+
+<script>
+  // ===== Event Data =====
+  // India Events 
+  const indianEvents = {
+    "Bengaluru": [
+      {
+        title: "Theory of Quantum Computation, Communication and Cryptography (TQC) 2025",
+        location: "Bengaluru, India",
+        date: "September 15–19, 2025 (upcoming)",
+        category: "Conference",
+        link: "https://tqc-conference.org/"
+      },
+      {
+        title: "Quantum India Bengaluru 2025",
+        location: "Bengaluru, India",
+        date: "July 31 – August 1, 2025",
+        category: "Conference",
+        link: "https://quantumindiabengaluru.com/"
+      },
+      {
+        title: "Q-Karyashala 2025",
+        location: "Bengaluru, India",
+        date: "June 26–27, 2025",
+        category: "Workshop",
+        link: "https://iqti.iisc.ac.in/q-karyashala-2025/"
+      },
+      {
+        title: "QBronze167 Quantum Computing and Programming Workshop",
+        location: "Bengaluru, India",
+        date: "August 9–10 & 23–24, 2025",
+        category: "Workshop",
+        link: "https://qworld.net/qbronze167/"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Andhra Pradesh": [
+      {
+        title: "Quantum Computing Workshop – Amaravati",
+        location: "Amaravati, Andhra Pradesh, India",
+        date: "November 2025 (upcoming)",
+        category: "Workshop",
+        link: "https://www.cdac.in/index.aspx?id=ev_QAC-Symposium-2025"
+      },
+      {
+        title: "From Bits to QuBits — Amaravati Quantum Valley Hackathon 2025 (Internal)",
+        location: "Visakhapatnam / Amaravati",
+        date: "August 2025",
+        category: "Hackathon",
+        link: "https://timesofindia.indiatimes.com/city/vijayawada/au-conducts-quantum-valley-hackathon/articleshow/123619336.cms"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Delhi": [
+      {
+        title: "HackIndia 2025 – Web3 & AI Hackathon",
+        location: "Delhi, India",
+        date: "2025 (upcoming)",
+        category: "Hackathon",
+        link: "https://hackindia.xyz/"
+      },
+      {
+        title: "IMC Open Gateway Hackathon",
+        location: "New Delhi, India",
+        date: "October 8–11, 2025",
+        category: "Hackathon",
+        link: "https://www.gsma.com/solutions-and-impact/gsma_events/imc-open-gateway-hackathon-new-delhi-india/"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Kolkata": [
+      {
+        title: "Summer School on Quantum Foundations",
+        location: "Kolkata, India",
+        date: "June 6–8, 2025",
+        category: "Seminar",
+        link: "https://quantum2025.org/iyq-event/summer-school-on-quantum-foundations/"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Madhya Pradesh": [
+      {
+        title: "Quantum Computing Seminar – Bhopal",
+        location: "Bhopal, Madhya Pradesh, India",
+        date: "2025 (upcoming)",
+        category: "Seminar",
+        link: "https://www.allconferencealert.com/madhya-pradesh/quantum-computing-seminar.html"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Maharashtra": [
+      {
+        title: "Quantum Computing Workshop – Pune",
+        location: "Pune, Maharashtra, India",
+        date: "2025 (upcoming)",
+        category: "Workshop",
+        link: "https://www.allconferencealert.com/maharashtra/quantum-computing-workshop.html"
+      },
+      {
+        title: "Faculty Development Programme on Quantum Computing & Applications — YCCE, Nagpur",
+        location: "Nagpur, Maharashtra",
+        date: "May 19–24, 2025",
+        category: "FDP",
+        link: "https://timesofindia.indiatimes.com/city/nagpur/ycce-organises-six-day-fdp-on-quantum-computing-and-applications/articleshow/121421562.cms"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ],
+    "Gujarat": [
+      {
+        title: "Quantum Computing Conference – Ahmedabad",
+        location: "Ahmedabad, Gujarat, India",
+        date: "2025 (upcoming)",
+        category: "Conference",
+        link: "https://www.allconferencealert.com/gujarat/quantum-computing-conference.html"
+      },
+      {
+        title: "Goldman Sachs India Hackathon 2025",
+        location: "Online (India)",
+        date: "May 17–18, 2025",
+        category: "Hackathon",
+        link: "https://www.goldmansachs.com/careers/students/programs-and-internships/india/hackathon"
+      }
+    ]
+  };
+
+  // Abroad Events 
+  const internationalEvents = {
+    "London": [
+      {
+        title: "International Quantum Conference 2025",
+        location: "London, UK",
+        date: "December 10, 2025",
+        category: "Conference",
+        link: "https://www.quantum.thesciencequest.org/"
+      }
+    ],
+    "New York": [
+      {
+        title: "Quantum Coding Competition 2025",
+        location: "New York, USA",
+        date: "November 20, 2025",
+        category: "Competition",
+        link: "https://hackathon.nyuad.nyu.edu/2025-program/"
+      }
+    ],
+    "Tokyo": [
+      {
+        title: "Quantum Webinar 2025",
+        location: "Tokyo, Japan",
+        date: "September 30, 2025",
+        category: "Webinar",
+        link: "https://q2b.qcware.com/conference/2025-tokyo"
+      }
+    ],
+    "Sydney": [
+      {
+        title: "Quantum Computing Workshop – Sydney",
+        location: "Sydney, Australia",
+        date: "2025 (upcoming)",
+        category: "Workshop",
+        link: "https://www.allconferencealert.com/australia/quantum-computing-workshop.html"
+      }
+    ],
+    "Berlin": [
+      {
+        title: "Quantum Computing Conference – Berlin",
+        location: "Berlin, Germany",
+        date: "2025 (upcoming)",
+        category: "Conference",
+        link: "https://www.allconferencealert.com/germany/quantum-computing-conference.html"
+      }
+    ]
+  };
+
+  const indiaOption = document.getElementById("indiaOption");
+  const abroadOption = document.getElementById("abroadOption");
+  const jobsContainer = document.getElementById("jobsContainer");
+  const locationInput = document.getElementById("locationInput");
+  const filterBtn = document.getElementById("filterBtn");
+
+  let currentEvents = {};
+  let currentType = '';
+
+  function populateDropdown(dropdown, options, defaultText) {
+    dropdown.innerHTML = "";
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = defaultText;
+    dropdown.appendChild(defaultOption);
+    options.forEach(opt => {
+      const option = document.createElement("option");
+      option.value = opt;
+      option.textContent = opt;
+      dropdown.appendChild(option);
+    });
+  }
+
+  function setActiveSelection(type) {
+    if(type === 'india') {
+      indiaOption.classList.add('active');
+      abroadOption.classList.remove('active');
+      currentEvents = indianEvents;
+      currentType = 'india';
+      populateDropdown(locationInput, Object.keys(indianEvents), "Select Location");
+    } else {
+      abroadOption.classList.add('active');
+      indiaOption.classList.remove('active');
+      currentEvents = internationalEvents;
+      currentType = 'abroad';
+      populateDropdown(locationInput, Object.keys(internationalEvents), "Select Location");
+    }
+  }
+
+  indiaOption.addEventListener("click", () => {
+    setActiveSelection('india');
+    jobsContainer.innerHTML = "<p class='no-events'>Select a location to view events</p>";
+  });
+
+  abroadOption.addEventListener("click", () => {
+    setActiveSelection('abroad');
+    jobsContainer.innerHTML = "<p class='no-events'>Select a location to view events</p>";
+  });
+
+  function showEvents(events){
+    if (events.length === 0) {
+      jobsContainer.innerHTML = "<p class='no-events'>No events found for this location</p>";
+      return;
+    }
+    jobsContainer.innerHTML = "";
+    events.forEach(event => {
+      const card = document.createElement("div");
+      card.classList.add("job-card");
+      card.innerHTML = `
+        <h3><a href="${event.link}" target="_blank">${event.title}</a></h3>
+        <div class="job-meta">
+          <span><strong>Category:</strong> ${event.category}</span>
+          <span><strong>Location:</strong> ${event.location}</span>
+          <span><strong>Date:</strong> ${event.date}</span>
+        </div>`;
+      jobsContainer.appendChild(card);
+    });
+  }
+
+  filterBtn.addEventListener("click", () => {
+    const loc = locationInput.value.trim();
+    if (!loc) {
+      alert("Please select a location before filtering.");
+      return;
+    }
+    const filteredEvents = currentEvents[loc] || [];
+    showEvents(filteredEvents);
+  });
+
+  setActiveSelection('india');
+</script>
+</body>
+</html>

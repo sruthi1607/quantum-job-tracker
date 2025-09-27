@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Job Tracker - Internships</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    scroll-behavior: smooth;
+    min-height: 100vh;
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+  }
+
+  section {
+    padding: 80px 20px 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+.section-header {
+  display: flex;
+  flex-direction: column;  /* stack title and subtitle vertically */
+  align-items: center;     /* horizontal center */
+  justify-content: center; /* vertical center if needed */
+  margin-bottom: 40px;
+  position: relative;
+  text-align: center;      /* ensure text is centered */
+}
+
+.section-header h1 {
+  color: #00b894;
+  font-size: 48px;
+  margin-bottom: 10px;   /* small spacing between title and subtitle */
+}
+
+.section-header .subtitle {
+  color: #fff; /* white text */
+  font-size: 18px;
+  font-weight: 400;
+}
+
+
+  .back-btn {
+    position: absolute;
+    left: 0;
+    padding: 8px 18px;
+    font-size: 14px;
+    background: #00d894;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+  }
+
+  .back-btn:hover {
+    background: #00b07f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+
+  .job-selection {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .job-option {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 18px 50px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    backdrop-filter: blur(5px);
+    min-width: 180px;
+  }
+
+  .job-option:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+  }
+
+  #jobFilter {
+    display: block;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  #jobFilter select {
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+    width: 150px;
+    max-width: 80%;
+  }
+
+  #jobFilter button {
+    padding: 8px 15px;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: none;
+    background: #00b894;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  #jobsContainer .job-card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    color: #fff;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+  }
+
+  #jobsContainer .job-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+  }
+
+  /* ===== Mobile & Tablet Styles ===== */
+  @media (max-width: 768px) {
+
+
+    .section-header h1 {
+      font-size: 28px;
+    }
+
+    .back-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .job-selection {
+      gap: 20px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .job-option {
+      padding: 15px 25px;
+      font-size: 14px;
+      min-width: 150px;
+    }
+
+    #jobFilter select,
+    #jobFilter button {
+      width: 100%;
+      max-width: 300px;
+      margin: 5px 0;
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+
+    #jobsContainer .job-card {
+      font-size: 14px;
+      padding: 12px;
+    }
+  }
+
+  /* Optional: very small phones */
+  @media (max-width: 480px) {
+    .section-header h1 {
+      font-size: 22px;
+    }
+
+    .job-option {
+      padding: 12px 20px;
+      font-size: 13px;
+      min-width: 140px;
+    }
+
+    .back-btn {
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    #jobFilter select,
+    #jobFilter button {
+      font-size: 13px;
+      padding: 7px 8px;
+    }
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<section>
+  <div class="section-header">
+    <a class="back-btn" href="index.html#features"><i class="fas fa-arrow-left"></i> Back to Features</a>
+    <h1>Quantum Internships</h1>
+    <p class="subtitle">Explore the latest quantum internship opportunities from India and worldwide</p>
+    
+  </div>
+
+  <div class="job-selection">
+    <div class="job-option" id="indiaOption">Internships in India</div>
+    <div class="job-option" id="abroadOption">Internships Abroad</div>
+  </div>
+
+  <form id="jobFilter">
+    <select id="locationInput"></select>
+    <button type="button" id="filterBtn">Filter</button>
+  </form>
+
+  <div id="jobsContainer"></div>
+</section>
+
+<script>
+  // ===== Internship Data =====
+  const indiaInternshipsData = {
+   "Kerala": [
+    {
+      title: "Summer Visiting Students Programme — Physics (IISER Thiruvananthapuram)",
+      city: "Thiruvananthapuram",
+      mode: "On-site (some PI-specific remote options)",
+      durationOrStipend: "Summer programme (varies) — apply on institute page",
+      link: "https://physics.iisertvm.ac.in/academics/internships"
+    },
+    {
+      title: "Quantum / Research Intern (Open listings on national portals)",
+      city: "Kochi (apply remotely from Kerala)",
+      mode: "Online / Remote (portal listings)",
+      durationOrStipend: "Varies by posting",
+      link: "https://in.indeed.com/q-quantum-computing-internship-jobs.html"
+    },
+    {
+      title: "I-Hub QTF / I-Hub Quantum Technology Foundation — Project internships (IISER Pune; open to applicants nationally)",
+      city: "Online (apply from Kerala)",
+      mode: "Online / Hybrid",
+      durationOrStipend: "Typically 1–3 months; honorarium varies (see listing)",
+      link: "https://www.iiserpune.ac.in/userfiles/files/Web%20Advertisement_44_2021_I-HUB%20QTF.pdf"
+    },
+    {
+      title: "AI Enabled Quantum Internship – QNu Labs",
+      city: "Thiruvananthapuram",
+      mode: "Online / Remote",
+      durationOrStipend: "Apply via portal (active listings)",
+      link: "https://qucode.in/opportunities.html"
+    },
+    {
+      title: "Q-Daksha Student Internship – IISc Quantum Research Park",
+      city: "Bengaluru (open to Karnataka & Kerala students)",
+      mode: "On-site",
+      durationOrStipend: "6–8 weeks stipend",
+      link: "https://iqti.iisc.ac.in/quantum-research-park/"
+    }
+  ],
+
+  "Andhra Pradesh": [
+    {
+      title: "Amaravati Quantum Valley — Hackathon / project-based internships & bootcamps (SRM AP / local partners)",
+      city: "Amaravati / Visakhapatnam",
+      mode: "On-site (events) / Online follow-ups",
+      durationOrStipend: "Hackathon / Bootcamp dates (check event pages)",
+      link: "https://srmap.edu.in/event/amaravati-quantum-valley-hackathon-2025/"
+    },
+    {
+      title: "Andhra University — Project / research internships (Physics / quantum projects)",
+      city: "Visakhapatnam",
+      mode: "On-site (some theory work possible remote)",
+      durationOrStipend: "Varies — check department openings",
+      link: "https://andhrauniversity.edu.in/"
+    },
+    {
+      title: "QIntern 2025 — global quantum internship (open to applicants across India)",
+      city: "Online (apply from Andhra Pradesh)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific (see page)",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  "Tamil Nadu": [
+    {
+      title: "IIT Madras — Student internship listings / department internships (quantum-related research projects)",
+      city: "Chennai",
+      mode: "On-site (some computational projects may be remote)",
+      durationOrStipend: "Varies by project",
+      link: "https://internship.iitm.ac.in/"
+    },
+    {
+      title: "KwantumG Research Labs — Quantum engineering internships (posted on job portals like Shine/Portal listings)",
+      city: "Chennai",
+      mode: "On-site / Hybrid (depends on posting)",
+      durationOrStipend: "Varies",
+      link: "https://www.shine.com/jobs/quantum-engineer/kwantumg-research-labs-pvt-ltd/17421694"
+    },
+    {
+      title: "IISER Summer / Research Internship placements (apply for physics labs — nationwide acceptance)",
+      city: "Multiple (can apply from TN)",
+      mode: "On-site / some remote options",
+      durationOrStipend: "Summer durations; see institute SRP pages",
+      link: "https://www.iiserpune.ac.in/storage/media-library/4a0c6f77-eb45-4493-a0cb-4633883367d6.pdf"
+    }
+  ],
+
+  "Bihar": [
+    {
+      title: "Online Quantum Algorithm Intern – QIntern 2025",
+      city: "Online (from Bihar)",
+      mode: "Remote",
+      durationOrStipend: "Summer duration",
+      link: "https://qworld.net/qintern-2025/"
+    },
+    {
+      title: "Quantum Research Outreach Intern – QRACE",
+      city: "Online (from Bihar)",
+      mode: "Online",
+      durationOrStipend: "Summer internship",
+      link: "https://formfees.com/news/iit-ism-dhanbad-qrace-launch-pioneering-quantum-tech-summer-internship-2025-?utm_source=chatgpt.com"
+    }
+  ],
+
+  "Madhya Pradesh": [
+    {
+      title: "RRCAT — Project / student internship (project work, Indore)",
+      city: "Indore",
+      mode: "On-site (lab access required)",
+      durationOrStipend: "6–12 months project work (details on RRCAT site)",
+      link: "https://www.rrcat.gov.in/hrd/advt/PPC_Letter_RRCAT.pdf"
+    },
+    {
+      title: "AMPRI — Project internships (materials/quantum materials workflows), Bhopal",
+      city: "Bhopal",
+      mode: "On-site",
+      durationOrStipend: "Varies — check institute vacancy pages",
+      link: "https://www.rrcat.gov.in/hrd/ProjectWork_Training_Opper.html"
+    },
+    {
+      title: "Online quantum internships (I-Hub QTF / QIntern) — available to applicants in MP",
+      city: "Online (apply from MP)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  "Odisha": [
+    {
+      title: "Quantum Computing Research Intern – QIntern 2025",
+      city: "Online (from Odisha)",
+      mode: "Remote",
+      durationOrStipend: "Summer 2025",
+      link: "https://qworld.net/qintern-2025/"
+    },
+    {
+      title: "IISc / Q-Daksha Remote Opportunity",
+      city: "Online (from Odisha)",
+      mode: "Remote",
+      durationOrStipend: "Short-term remote project",
+      link: "https://iqti.iisc.ac.in/quantum-research-park/"
+    }
+  ],
+
+  // Assam
+  "Assam": [
+    {
+      title: "Online Quantum Project Intern – QIntern 2025",
+      city: "Online (from Assam)",
+      mode: "Remote",
+      durationOrStipend: "Summer 2025",
+      link: "https://qworld.net/qintern-2025/"
+    },
+    {
+      title: "Online Quantum Systems Internship – QIntern",
+      city: "Online (from Assam)",
+      mode: "Remote",
+      durationOrStipend: "Open proposals accepted",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  // Jharkhand
+  "Jharkhand": [
+    {
+      title: "Quantum Tech Remote Intern – QIntern 2025",
+      city: "Online (from Jharkhand)",
+      mode: "Remote",
+      durationOrStipend: "Summer program",
+      link: "https://qworld.net/qintern-2025/"
+    },
+    {
+      title: "QRACE Quantum Intern – IIT ISM Dhanbad",
+      city: "IIT ISM Dhanbad",
+      mode: "Hybrid",
+      durationOrStipend: "8–10 weeks",
+      link: "https://formfees.com/news/iit-ism-dhanbad-qrace-launch-pioneering-quantum-tech-summer-internship-2025-?utm_source=chatgpt.com"
+    }
+  ],
+
+  "Karnataka": [
+    {
+      title: "FullThrottle Labs — Quantum device / research internships (Bengaluru openings / campus projects)",
+      city: "Bengaluru",
+      mode: "On-site",
+      durationOrStipend: "Varies by posting",
+      link: "https://in.indeed.com/cmp/Fullthrottle-Labs-Pvt-Ltd/jobs"
+    },
+    {
+      title: "IISc / IISER / Startups — summer research internships (Bengaluru / nearby cities)",
+      city: "Bengaluru / Tumkur",
+      mode: "On-site (some computational projects remote)",
+      durationOrStipend: "Varies",
+      link: "https://in.indeed.com/q-quantum-computing-internship-jobs.html"
+    },
+    {
+      title: "I-Hub QTF / IISER Pune remote project internships (open to Karnataka applicants)",
+      city: "Online (apply from Karnataka)",
+      mode: "Online / Hybrid",
+      durationOrStipend: "Often 1–3 months; honorarium varies",
+      link: "https://www.iiserpune.ac.in/userfiles/files/Web%20Advertisement_44_2021_I-HUB%20QTF.pdf"
+    }
+  ],
+
+  "Maharashtra": [
+    {
+      title: "IISER Pune — I-Hub QTF / Grand Challenge internship (quantum simulations / GPU projects)",
+      city: "Pune",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Example: 3 months, honorarium ₹15,000 (see listing)",
+      link: "https://quantech.org.in/storage/opportunities/jobs/grand%20challenge%20internship.pdf"
+    },
+    {
+      title: "IISER Pune Summer Student Programme — research internships (physics/quantum projects)",
+      city: "Pune",
+      mode: "On-site (some remote options historically)",
+      durationOrStipend: "Typically 4–8 weeks (see institute page)",
+      link: "https://govtinternship.com/iiserpsip/"
+    },
+    {
+      title: "QNu Labs — Industrial / training internships & QNu Academy (Mumbai / Bengaluru opportunities; training + projects)",
+      city: "Mumbai / Bengaluru (apply online)",
+      mode: "Online / Hybrid",
+      durationOrStipend: "Program-dependent",
+      link: "https://qunulabs.com/qnu-academy"
+    }
+  ],
+
+  "Delhi": [
+    {
+      title: "DRDO — Paid internships (multiple labs incl. DST/DRDO labs; Hyderabad/Delhi projects listed nationally)",
+      city: "DRDO lab locations (apply from Delhi)",
+      mode: "On-site (lab-based) — check specific lab",
+      durationOrStipend: "Recent programme reported stipend ~₹30,000/month (check official DRDO page for details)",
+      link: "https://timesofindia.indiatimes.com/education/news/drdo-paid-internship-2025-applications-open-for-b-e-btech-and-m-sc-students-check-key-details-here/articleshow/122317500.cms"
+    },
+    {
+      title: "Amity University / Noida — Research internships in quantum/physics labs",
+      city: "Noida (Delhi NCR)",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://www.amity.edu/careers"
+    },
+    {
+      title: "QIntern / QRACE — remote quantum internship options for Delhi applicants",
+      city: "Online (apply from Delhi)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  "Gujarat": [
+    {
+      title: "IIT Gandhinagar — Research internships (photonics / quantum-relevant labs)",
+      city: "Gandhinagar",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://iitgn.ac.in/careers"
+    },
+    {
+      title: "Gujarat University / Ahmedabad — Physics / photonics internship opportunities",
+      city: "Ahmedabad",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://www.gujaratuniversity.ac.in/"
+    },
+    {
+      title: "I-Hub QTF / QIntern — online internships available to applicants in Gujarat",
+      city: "Online (apply from Gujarat)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  "Telangana": [
+    {
+      title: "DRDO / DRDL internships (Hyderabad and DRDO centres) — project internships (applies to quantum-adjacent labs)",
+      city: "Hyderabad",
+      mode: "On-site",
+      durationOrStipend: "Check DRDO announcements; paid internships announced in 2025",
+      link: "https://timesofindia.indiatimes.com/education/news/drdo-paid-internship-2025-application-window-for-science-and-engineering-closing-today/articleshow/122428436.cms"
+    },
+    {
+      title: "QNu Labs — Quantum industrial internship / training (Hyderabad / Bengaluru postings historically)",
+      city: "Hyderabad / Bengaluru (apply online)",
+      mode: "Online / Hybrid",
+      durationOrStipend: "Program-dependent",
+      link: "https://qucode.in/opportunities.html"
+    },
+    {
+      title: "University of Hyderabad / local IISER/IIT affiliations — quantum project interns (various postings)",
+      city: "Hyderabad / surrounding",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Varies",
+      link: "https://in.indeed.com/q-quantum-intern-jobs.html"
+    }
+  ],
+
+  "Uttar Pradesh": [
+    {
+      title: "IIT Kanpur — Student research internships (quantum information / theory projects)",
+      city: "Kanpur",
+      mode: "On-site / Department-posted",
+      durationOrStipend: "Varies",
+      link: "https://www.iitk.ac.in/new/careers"
+    },
+    {
+      title: "IIT BHU — Research internships in quantum-computing related labs",
+      city: "Varanasi",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://www.iitbhu.ac.in/careers"
+    },
+    {
+      title: "QIntern / QRACE — apply online for quantum internships if no immediate local opening",
+      city: "Online (apply from UP)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ],
+
+  "West Bengal": [
+    {
+      title: "IISER Kolkata — Summer / research internships (physics / quantum algorithm projects)",
+      city: "Kolkata",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://www.iiserkol.ac.in/careers"
+    },
+    {
+      title: "Jadavpur University — Project internships (quantum algorithms / computation groups)",
+      city: "Kolkata",
+      mode: "On-site",
+      durationOrStipend: "Varies",
+      link: "https://www.jaduniv.edu.in/careers"
+    },
+    {
+      title: "QIntern / I-Hub QTF online internships (open to West Bengal applicants)",
+      city: "Online (apply from West Bengal)",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    }
+  ]
+  };
+
+  const abroadInternshipsData = {
+    "USA": [
+    {
+      title: "HRL Laboratories — Internships in Quantum Science & Engineering",
+      city: "USA (various labs)",
+      mode: "On-site / Some remote projects",
+      durationOrStipend: "Varies by programme (paid internships exist)",
+      link: "https://www.hrl.com/careers/internships/quantum"
+    },
+    {
+      title: "Rigetti / IBM / Google — Recruitment for summer research interns (quantum software / hardware groups)",
+      city: "Mountain View, Berkeley, New York (varies by company)",
+      mode: "On-site / Hybrid (company-specific)",
+      durationOrStipend: "Varies; typically paid",
+      link: "https://www.rigetti.com/careers, https://www.ibm.com/quantum/careers, https://research.google/careers/"
+    },
+    {
+      title: "QIntern 2025 (global remote quantum internship program)",
+      city: "Online",
+      mode: "Online / Remote",
+      durationOrStipend: "Program-specific",
+      link: "https://qworld.net/qintern-2025/"
+    },
+     
+    {
+      title: "Quantum Research Intern – IBM Research India (Gurgaon / Bangalore)",
+      city: "Gurgaon / Bengaluru",
+      mode: "On-site",
+      durationOrStipend: "May 2025 internship",
+      link: "https://in.prosple.com/graduate-employers/ibm-india/jobs-internships/quantum-research-intern"
+    },
+    {
+      title: "Feynman Quantum Academy Internship (Univ. Consortium)",
+      city: "USA (Various universities)",
+      mode: "Remote / On-site",
+      durationOrStipend: "12–24 weeks, stipend",
+      link: "https://riacs.usra.edu/quantum/qacademy"
+    }
+  
+  ],
+
+  "UK": [
+    {
+      title: "Summer Internship – Riverlane, Quantum Software",
+      city: "Cambridge, UK",
+      mode: "On-site",
+      durationOrStipend: "10–12 weeks (stipend £27k-£32k pro-rata)",
+      link: "https://qt.eu/jobs-quantum-technologies/summer-internship-2025-quantum-computing"
+    },
+    {
+      title: "Internship Opportunities – Quantinuum 2025",
+      city: "London / Oxford, UK",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Various",
+      link: "https://quantinuum.com/careers"
+    }
+  ],
+
+  "Canada": [
+    {
+      title: "Xanadu — Internship roles (quantum software / photonics dev; Toronto)",
+      city: "Toronto",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Varies",
+      link: "https://www.xanadu.ai/careers"
+    },
+    {
+      title: "D-Wave — Internship opportunities (software / research; Burnaby/Toronto)",
+      city: "Burnaby / Toronto (company-dependant)",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Varies",
+      link: "https://www.dwavesys.com/company/careers/"
+    },
+    {
+      title: "Quantum Intern – Xanadu (Toronto)",
+      city: "Toronto, Canada",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Varies",
+      link: "https://www.xanadu.ai/careers"
+    },
+    {
+      title: "Quantum Intern – D-Wave (Burnaby)",
+      city: "Burnaby, Canada",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Varies",
+      link: "https://www.dwavesys.com/company/careers/"
+    }
+  ],
+
+  "Germany / Europe": [
+    {
+      title: "Kipu Quantum / Quantistry — Internship / working-student roles (remote options sometimes available)",
+      city: "Karlsruhe / Berlin (Germany)",
+      mode: "Hybrid / Remote",
+      durationOrStipend: "Varies",
+      link: "https://kipu-quantum.com/careers, https://quantistry.com/careers"
+    },
+    {
+      title: "Forschungszentrum Jülich — PhD & internship projects in quantum materials / systems",
+      city: "Jülich, Germany",
+      mode: "On-site (some simulation work remote)",
+      durationOrStipend: "Varies",
+      link: "https://www.fz-juelich.de/en/careers"
+    },
+    {
+      title: "QT Europe jobs listings — periodic pre-doc / internship ads across Spain, Finland, Italy, Austria etc.",
+      city: "Europe (various cities)",
+      mode: "On-site / Some remote theoretical internships",
+      durationOrStipend: "Varies",
+      link: "https://qt.eu/jobs-quantum-technologies/"
+    },
+    {
+      title: "Quantum Algorithms Intern – QuCode (Remote)",
+      city: "Online (from Germany)",
+      mode: "Remote",
+      durationOrStipend: "Flexible",
+      link: "https://qucode.in/opportunities.html"
+    },
+    {
+      title: "Quantinuum Internship – Munich (Germany)",
+      city: "Munich",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "2025 postings",
+      link: "https://quantinuum.com/careers"
+    }
+  ],
+
+  "Italy": [
+    {
+      title: "HPQC Internship – University of Bologna & E4 Computer Engineering",
+      city: "Bologna, Italy",
+      mode: "On-site",
+      durationOrStipend: "575 hours (~3 months), part of HPQC Master’s program",
+      link: "https://master.unibo.it/hpqc/en/stages"
+    },
+    {
+      title: "Building for One Europe Internship – QIA",
+      city: "Various labs in Italy",
+      mode: "On-site",
+      durationOrStipend: "Varies, funded by QIA",
+      link: "https://quantuminternetalliance.org/2025/04/14/building-for-one-europe-qia-internship-programme-2025/"
+    }
+  ],
+
+  "Finland": [
+    {
+      title: "Summer Research Internships – University of Helsinki",
+      city: "Helsinki, Finland",
+      mode: "On-site",
+      durationOrStipend: "Summer 2025, stipend provided",
+      link: "https://www.helsinki.fi/en/faculty-science/faculty-science-summer-jobs"
+    }
+  ],
+
+  "Australia": [
+    {
+      title: "Quantum Architecture Intern – PsiQuantum Australia",
+      city: "Brisbane, Australia",
+      mode: "On-site",
+      durationOrStipend: "Hourly AUD 27–31, deadline June 29, 2025",
+      link: "https://au.prosple.com/graduate-employers/psiquantum-australia/jobs-internships/intern-quantum-architecture"
+    },
+    {
+      title: "Sydney Quantum Academy Internship",
+      city: "Sydney, Australia",
+      mode: "On-site / Hybrid",
+      durationOrStipend: "Industry-matched internships, Summer 2025",
+      link: "https://sydneyquantum.org/programs/internships/"
+    }
+  ]
+};
+
+// Convert to arrays for filtering
+  const indiaInternships = Object.values(indiaInternshipsData);
+  const abroadInternships = Object.values(abroadInternshipsData);
+
+  const indiaLocations = Object.keys(indiaInternshipsData).map(k => k.replace(/\b\w/g, l => l.toUpperCase()));
+  const abroadLocations = Object.keys(abroadInternshipsData).map(k => k.replace(/\b\w/g, l => l.toUpperCase()));
+
+  // DOM elements
+  const indiaOption = document.getElementById("indiaOption");
+  const abroadOption = document.getElementById("abroadOption");
+  const jobsContainer = document.getElementById("jobsContainer");
+  const locationInput = document.getElementById("locationInput");
+  const filterBtn = document.getElementById("filterBtn");
+
+  let currentInternships = indiaInternships;
+  let activeSelection = 'india'; // default selection
+
+function populateDropdown(dropdown, options, placeholder){
+    dropdown.innerHTML = '';
+    const ph = document.createElement("option");
+    ph.value = "";
+    ph.textContent = placeholder;
+    dropdown.appendChild(ph);
+    options.forEach(opt=>{
+        const option = document.createElement("option");
+        option.value = opt.toLowerCase().replace(/\s+/g,''); // normalize
+        option.textContent = opt;
+        dropdown.appendChild(option);
+    });
+}
+
+  // Default dropdown (empty for now)
+  populateDropdown(locationInput, indiaLocations, "Location");
+
+indiaOption.addEventListener("click", () => {
+    activeSelection = 'india';
+    currentInternships = indiaInternships;
+    setActiveSelection('india');
+    jobsContainer.innerHTML = "";
+    populateDropdown(locationInput, indiaLocations, "Location");
+});
+
+abroadOption.addEventListener("click", () => {
+    activeSelection = 'abroad';
+    currentInternships = abroadInternships;
+    setActiveSelection('abroad');
+    jobsContainer.innerHTML = "";
+    populateDropdown(locationInput, abroadLocations, "Location");
+});
+
+  function setActiveSelection(opt){
+    if(opt==='india'){ 
+      indiaOption.style.border="2px solid #00b894"; 
+      abroadOption.style.border="none"; 
+    }
+    else{ 
+      abroadOption.style.border="2px solid #00b894"; 
+      indiaOption.style.border="none"; 
+    }
+  }
+
+function showInternships(list){
+  jobsContainer.innerHTML = "";
+  list.forEach(intern=>{
+    const card = document.createElement("div");
+    card.className = "job-card";
+
+    card.innerHTML = `
+      <h3>${intern.title}</h3>
+      <p><strong>City:</strong> ${intern.city}</p>
+      <p><strong>Mode:</strong> ${intern.mode}</p>
+      <p><strong>Duration / Stipend:</strong> ${intern.durationOrStipend}</p>
+      <a href="${intern.link}" target="_blank" style="
+        display:inline-block;
+        margin-top:8px;
+        padding:6px 12px;
+        background:#00b894;
+        color:#fff;
+        text-decoration:none;
+        border-radius:5px;
+        font-weight:600;
+      ">View Details</a>
+    `;
+
+    jobsContainer.appendChild(card);
+  });
+}
+
+
+filterBtn.addEventListener("click", () => {
+  const loc = locationInput.value.trim();
+  if (!loc) {
+    alert("Please select a location before filtering.");
+    return;
+  }
+
+  // Decide data source
+  const dataSource = activeSelection === 'india' ? indiaInternshipsData : abroadInternshipsData;
+
+  // Find internships (case-insensitive, ignore spaces)
+  const normalized = Object.keys(dataSource).find(
+    key => key.toLowerCase().replace(/\s+/g,'') === loc
+  );
+
+  if (normalized && dataSource[normalized]) {
+    showInternships(dataSource[normalized]);
+  } else {
+    jobsContainer.innerHTML = `<p style="color:white;">No internships found for that location.</p>`;
+  }
+});
+
+</script>
+</body>
+</html>
